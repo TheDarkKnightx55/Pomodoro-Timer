@@ -3,6 +3,7 @@ let timerInterval;
 
 const timer = document.getElementById("time");
 const startButton = document.getElementById("start");
+const pauseButton = document.getElementById("pause");
 
 function updateTimer(){
     const minutes = Math.floor(timeLeft / 60);
@@ -33,3 +34,8 @@ startButton.addEventListener("click", () => {
     }, 1000);
 
 });
+
+pauseButton.addEventListener("click", () => {
+    clearInterval(timerInterval);
+    timerInterval = null;
+})
