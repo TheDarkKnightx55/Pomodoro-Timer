@@ -1,6 +1,6 @@
 let timeLeft = 25 * 60;
 let timerInterval;
-const copiedTime = timeLeft;
+const sound = new Audio("audio/finish_1.mp3");
 
 const timer = document.getElementById("time");
 const startButton = document.getElementById("start");
@@ -16,7 +16,9 @@ function updateTimer(){
 
     if (timeLeft <= 0){
         clearInterval(timerInterval);
-        return;
+        timerInterval = null;
+        sound.play();
+        return
     }
 
     timeLeft--;
