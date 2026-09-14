@@ -1,12 +1,14 @@
 const timeInput = document.getElementById("time");
 let timeLeft = 25 * 60;
 let timerInterval;
+let focusTime = 0;
 
 const breakSound = new Audio("audio/break_1.mp3");
 const finishSound = new Audio("audio/finish_1.mp3");
 
 const focusButton = document.getElementById("focus");
 const breakButton = document.getElementById("break");
+focusButton.classList.add("active");
 
 const startButton = document.getElementById("start");
 const stopButton = document.getElementById("stop");
@@ -68,6 +70,16 @@ startButton.addEventListener("click", () => {
 
     timerInterval = setInterval(() => {
         updateTimer();
+
+        if(focusButton.classList.contains("active")) {
+            focusTime++;
+
+            const minutes = Math.floor(focusTime / 60);
+            const seconds = focusTime % 60;
+
+            document.getElementById("total-time").textContent =
+            `Focus-time: ${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+        }
 
     }, 1000);
 
