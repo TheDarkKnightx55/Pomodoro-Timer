@@ -1,6 +1,6 @@
 const timeInput = document.getElementById("time");
 let timeLeft = 25 * 60;
-let timerInterval;
+let timerInterval = null;
 let focusTime = 0;
 
 const breakSound = new Audio("audio/break_1.mp3");
@@ -14,22 +14,26 @@ focusButton.classList.add("active");
 const startButton = document.getElementById("start");
 const stopButton = document.getElementById("stop");
 const resetButton = document.getElementById("reset");
+const totalTime = document.getElementById("total-time");
 
-function updateTimer(){
+function displayTime() {
     const minutes = Math.floor(timeLeft / 60);
     const seconds = timeLeft % 60;
 
     timeInput.value =
         `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
 
-    if (timeLeft <= 0){
+function updateTimer() {
+    displayTime();
+
+    if (timeLeft <= 0) {
         clearInterval(timerInterval);
         timerInterval = null;
 
-        if(focusButton.classList.contains("active")){
+        if (focusButton.classList.contains("active")) {
             finishSound.play();
-        }
-        if(breakButton.classList.contains("active")){
+        } else if (breakButton.classList.contains("active")) {
             breakSound.play();
         }
         return
@@ -39,13 +43,18 @@ function updateTimer(){
 }
 
 function updateStopwatch() {
-    const minutes = Math.floor(timeLeft / 60);
-    const seconds = timeLeft % 60;
-
-    timeInput.value =
-        `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-
+    displayTime();
     timeLeft++;
+}
+
+function updateFocusTime() {
+    focusTime++;
+
+    const minutes = Math.floor(focusTime / 60);
+    const seconds = focusTime % 60;
+
+    totalTime.textContent =
+        `Focus-time: ${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
 focusButton.addEventListener("click", () => {
@@ -53,7 +62,7 @@ focusButton.addEventListener("click", () => {
     timerInterval = null;
 
     timeLeft = 25 * 60;
-    timeInput.value = "25:00";
+    displayTime();
 
     focusButton.classList.add("active");
     breakButton.classList.remove("active");
@@ -65,7 +74,7 @@ breakButton.addEventListener("click", () => {
     timerInterval = null;
 
     timeLeft = 5 * 60;
-    timeInput.value = "05:00";
+    displayTime();
 
     breakButton.classList.add("active");
     focusButton.classList.remove("active");
@@ -78,7 +87,7 @@ stopwatchButton.addEventListener("click", () => {
     timerInterval = null;
 
     timeLeft = 0;
-    timeInput.value = "00:00";
+    displayTime();
 
     stopwatchButton.classList.add("active");
     focusButton.classList.remove("active");
@@ -86,44 +95,30 @@ stopwatchButton.addEventListener("click", () => {
 })
 
 startButton.addEventListener("click", () => {
-    if(timerInterval) return;
+    if (timerInterval) return;
 
     const [minutes, seconds] = timeInput.value.split(":").map(Number);
 
     timeLeft = minutes * 60 + seconds;
 
-    if(stopwatchButton.classList.contains("active")){
+    if (stopwatchButton.classList.contains("active")) {
         updateStopwatch();
         timerInterval = setInterval(() => {
             updateStopwatch();
-        focusTime++;
-
-        const minutes = Math.floor(focusTime / 60);
-        const seconds = focusTime % 60;
-
-        document.getElementById("total-time").textContent =
-            `Focus-time: ${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-    }, 1000);
-    } else {
-
+            updateFocusTime();
+        }, 1000);
+    } else if (focusButton.classList.contains("active")) {
         updateTimer();
-
         timerInterval = setInterval(() => {
             updateTimer();
-
-            if (focusButton.classList.contains("active")) {
-                focusTime++;
-
-                const minutes = Math.floor(focusTime / 60);
-                const seconds = focusTime % 60;
-
-                document.getElementById("total-time").textContent =
-                    `Focus-time: ${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-            }
-
+            updateFocusTime();
+        }, 1000);
+    } else {
+        updateTimer();
+        timerInterval = setInterval(() => {
+            updateTimer();
         }, 1000);
     }
-
 });
 
 stopButton.addEventListener("click", () => {
@@ -135,15 +130,12 @@ resetButton.addEventListener("click", () => {
     clearInterval(timerInterval);
     timerInterval = null;
 
-    if(breakButton.classList.contains("active")) {
+    if (breakButton.classList.contains("active")) {
         timeLeft = 5 * 60;
-        timeInput.value = "05:00";
-    } else if(focusButton.classList.contains("active")) {
+    } else if (focusButton.classList.contains("active")) {
         timeLeft = 25 * 60;
-        timeInput.value = "25:00";
-    } else if(stopwatchButton.classList.contains("active")){
+    } else if (stopwatchButton.classList.contains("active")) {
         timeLeft = 0;
-        timeInput.value = "00:00";
     }
-    updateTimer();
+    displayTime();
 });
