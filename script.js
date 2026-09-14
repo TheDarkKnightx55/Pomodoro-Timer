@@ -2,10 +2,14 @@ const timeInput = document.getElementById("time");
 let timeLeft = 25 * 60;
 let timerInterval;
 
-const sound = new Audio("audio/finish_1.mp3");
+const breakSound = new Audio("audio/break_1.mp3");
+const finishSound = new Audio("audio/finish_1.mp3");
+
+const focusButton = document.getElementById("focus");
+const breakButton = document.getElementById("break");
 
 const startButton = document.getElementById("start");
-const pauseButton = document.getElementById("pause");
+const stopButton = document.getElementById("stop");
 const resetButton = document.getElementById("reset");
 
 function updateTimer(){
@@ -18,12 +22,40 @@ function updateTimer(){
     if (timeLeft <= 0){
         clearInterval(timerInterval);
         timerInterval = null;
-        sound.play();
+
+        if(focusButton.classList.contains("active")){
+            finishSound.play();
+        }
+        if(breakButton.classList.contains("active")){
+            breakSound.play();
+        }
         return
     }
 
     timeLeft--;
 }
+
+focusButton.addEventListener("click", () => {
+    clearInterval(timerInterval);
+    timerInterval = null;
+
+    timeLeft = 25 * 60;
+    timeInput.value = "25:00";
+
+    focusButton.classList.add("active");
+    breakButton.classList.remove("active");
+});
+
+breakButton.addEventListener("click", () => {
+    clearInterval(timerInterval);
+    timerInterval = null;
+
+    timeLeft = 5 * 60;
+    timeInput.value = "05:00";
+
+    breakButton.classList.add("active");
+    focusButton.classList.remove("active");
+});
 
 startButton.addEventListener("click", () => {
     if(timerInterval) return;
@@ -41,15 +73,21 @@ startButton.addEventListener("click", () => {
 
 });
 
-pauseButton.addEventListener("click", () => {
+stopButton.addEventListener("click", () => {
     clearInterval(timerInterval);
     timerInterval = null;
 })
 
 resetButton.addEventListener("click", () => {
-
     clearInterval(timerInterval);
     timerInterval = null;
-    timeLeft = 25 * 60;
+
+    if(breakButton.classList.contains("active")) {
+        timeLeft = 5 * 60;
+        timeInput.value = "05:00";
+    } else {
+        timeLeft = 25 * 60;
+        timeInput.value = "25:00";
+    }
     updateTimer();
-})
+});
