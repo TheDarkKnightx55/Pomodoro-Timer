@@ -6,7 +6,7 @@
 - [finish sound](https://pixabay.com/sound-effects/search/finish/) "piglevelwin2" created by freesound_community
 - [break sound](https://pixabay.com/sound-effects/search/pause/) "Copper Bell Ding 25" created by floraphonic
 ### Icons
-- [setting icon](https://www.flaticon.com/free-icon/settings_992668?term=settings&page=1&position=11&origin=tag&related_id=992668) created by dmitri1
+- [setting icon](https://www.flaticon.com/free-icon/setting_2040504?term=setting&page=1&position=2&origin=search&related_id=2040504) created by Magnific
 
 ## 1. Problem Definition & MVP
 
