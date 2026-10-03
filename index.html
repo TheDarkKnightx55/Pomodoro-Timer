@@ -13,15 +13,19 @@
 
 <body>
 
-<h1>Pomodoro Timer</h1>
-<div class="pomodoro-box">
+<div class="headline">
+    <h1>Pomodoro-Timer</h1>
+    <img id="setting" src="icons/settings.png" alt="Settings icon">
+</div>
+<div class="pomodoro-container">
     <div id="session">
         <button id="focus">Focus!</button>
         <button id="break">Break</button>
         <button id="stopwatch">Stopwatch</button>
     </div>
-    <div>
-        <label for="time"></label><input type="text" id="time" value="25:00">
+    <div id="timer">
+        <label for="time"></label>
+        <input type="text" id="time" value="25:00">
     </div>
     <div class="buttons">
         <button id="start">Start</button>
