@@ -7,7 +7,9 @@
 - [break sound](https://pixabay.com/sound-effects/search/pause/) "Copper Bell Ding 25" created by floraphonic
 ### Icons
 - [setting icon](https://www.flaticon.com/free-icon/setting_2040504?term=setting&page=1&position=2&origin=search&related_id=2040504) created by Magnific
-- [cross icon](https://www.flaticon.com/free-icon/x-button_458595?term=x&page=1&position=82&origin=search&related_id=458595) created by Alfredo Hernandez
+- [cross icon](https://www.flaticon.com/free-icon/close_2997911?term=cross&page=1&position=35&origin=search&related_id=2997911) created by Fuzzee
+- [arrow](https://www.flaticon.com/free-icon/next_130884?related_id=130884) created by Magnific
+
 ## 1. Problem Definition & MVP
 
 Core Problem/Solution: Create a visual timer to improve focus.

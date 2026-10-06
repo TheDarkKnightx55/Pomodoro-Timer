@@ -1,8 +1,11 @@
+html {
+    font-family: "Roboto Light", sans-serif;
+}
+
 
 h1 {
     display: flex;
     justify-content: center;
-    font-family: "Roboto Light", sans-serif;
 }
 
 #settings-toggle {
@@ -53,10 +56,23 @@ h1 {
     right: 0;
     top: 0;
 
-    display: block;
-    background-color: red;
     height: 100%;
-    width: 300px;
+    width: 400px;
+
+    display: block;
+    padding: 15px;
+
+    border-width: 2px 0 2px 2px;
+    border-radius: 20px 0 0 20px;
+    border-style: solid;
+    border-color: black;
+    background-color: lightgray;
+
+    & :first-child {
+        font-size: 32px;
+        font-weight: bold;
+        padding: 5px 0 10px 0;
+    }
 }
 
 #settings-toggle.open #setting {
@@ -66,6 +82,28 @@ h1 {
 #settings-toggle.open #cross {
     display: block;
 }
+
+.settings-option {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    border-width: 2px;
+    border-radius: 20px;
+    border-style: solid;
+    border-color: black;
+
+    cursor: pointer;
+}
+
+.settings-arrow {
+    height: 15px;
+    width: 15px;
+    margin: 0 10px 0 10px;
+    align-self: center;
+}
+
+
 
 .pomodoro-container {
     display: flex;
@@ -120,4 +158,12 @@ button {
     box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.6);
 
     cursor: pointer;
+}
+
+#divider {
+    margin: 5px 5px 15px 5px;
+    border-width: 2px;
+    border-radius: 10px;
+    border-color: black;
+    border-style: solid;
 }
