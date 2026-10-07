@@ -1,10 +1,9 @@
+import { playBreakSound, playFinishSound} from "./settings/sounds.js";
+
 const timeInput = document.getElementById("time");
 let timeLeft = 25 * 60;
 let timerInterval = null;
 let focusTime = 0;
-
-const breakSound = new Audio("audio/break_1.mp3");
-const finishSound = new Audio("audio/finish_1.mp3");
 
 const focusButton = document.getElementById("focus");
 const breakButton = document.getElementById("break");
@@ -34,9 +33,9 @@ export function initTimer() {
             timerInterval = null;
 
             if (focusButton.classList.contains("active")) {
-                finishSound.play();
+                playFinishSound();
             } else if (breakButton.classList.contains("active")) {
-                breakSound.play();
+                playBreakSound();
             }
             return
         }
