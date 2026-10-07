@@ -1,3 +1,9 @@
+import {initSettings} from "./settings.js";
+
+initSettings();
+
+/* --- */
+
 const timeInput = document.getElementById("time");
 let timeLeft = 25 * 60;
 let timerInterval = null;
@@ -15,11 +21,6 @@ const startButton = document.getElementById("start");
 const stopButton = document.getElementById("stop");
 const resetButton = document.getElementById("reset");
 const totalTime = document.getElementById("total-time");
-
-const setting = document.getElementById("setting");
-const cross = document.getElementById("cross");
-const settingsMenu = document.getElementById("settings-menu");
-const settingsToggle = document.getElementById("settings-toggle");
 
 function displayTime() {
     const minutes = Math.floor(timeLeft / 60);
@@ -143,14 +144,4 @@ resetButton.addEventListener("click", () => {
         timeLeft = 0;
     }
     displayTime();
-});
-
-setting.addEventListener("click", () => {
-    settingsMenu.classList.toggle("visible");
-    settingsToggle.classList.toggle("open");
-})
-
-cross.addEventListener("click", () => {
-    settingsMenu.classList.toggle("visible");
-    settingsToggle.classList.toggle("open");
 });
