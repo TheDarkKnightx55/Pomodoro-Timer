@@ -3,12 +3,19 @@ const cross = document.getElementById("cross");
 const settingsMenu = document.getElementById("settings-menu");
 const settingsToggle = document.getElementById("settings-toggle");
 
+const DEV_MODE = true;
+
 function closeSettings() {
     settingsMenu.classList.remove("visible");
     settingsToggle.classList.remove("open");
 }
 
 export function initSettings() {
+
+    if(DEV_MODE) {
+        settingsMenu.classList.add("visible");
+        settingsToggle.classList.add("open");
+    }
 
     setting.addEventListener("click", () => {
         settingsMenu.classList.add("visible");
