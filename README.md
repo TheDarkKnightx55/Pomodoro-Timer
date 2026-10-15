@@ -6,9 +6,10 @@
 - [finish sound](https://pixabay.com/sound-effects/search/finish/) "piglevelwin2" created by freesound_community
 - [break sound](https://pixabay.com/sound-effects/search/pause/) "Copper Bell Ding 25" created by floraphonic
 ### Icons
-- [setting icon](https://www.flaticon.com/free-icon/setting_2040504?term=setting&page=1&position=2&origin=search&related_id=2040504) created by Magnific
-- [cross icon](https://www.flaticon.com/free-icon/close_2997911?term=cross&page=1&position=35&origin=search&related_id=2997911) created by Fuzzee
+- [setting](https://www.flaticon.com/free-icon/setting_2040504?term=setting&page=1&position=2&origin=search&related_id=2040504) created by Magnific
+- [cross](https://www.flaticon.com/free-icon/close_2997911?term=cross&page=1&position=35&origin=search&related_id=2997911) created by Fuzzee
 - [arrow](https://www.flaticon.com/free-icon/next_130884?related_id=130884) created by Magnific
+- [audio speaker](https://www.flaticon.com/free-icon/speaker-filled-audio-tool_59284?term=sound&page=1&position=4&origin=search&related_id=59284) created by Magnific
 
 ## 1. Problem Definition & MVP
 
