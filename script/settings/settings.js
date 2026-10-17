@@ -1,4 +1,4 @@
-import {playBreakSound, playFinishSound, setBreakSound, setFinishSound} from "./sounds.js";
+import {playBreakSound, playFinishSound, setBreakSound, setFinishSound, setBreakVolume, setFinishVolume} from "./sounds.js";
 
 const setting = document.getElementById("setting");
 const cross = document.getElementById("cross");
@@ -10,6 +10,12 @@ const breakSelect = document.getElementById("break-sound");
 
 const finishPreview = document.getElementById("preview-finish");
 const breakPreview = document.getElementById("preview-break");
+
+const finishSlider = document.getElementById("finish-slider");
+const breakSlider = document.getElementById("break-slider");
+
+const finishOutput = document.getElementById("finish-output");
+const breakOutput = document.getElementById("break-output");
 
 const DEV_MODE = true;
 
@@ -24,6 +30,20 @@ export function initSettings() {
         settingsMenu.classList.add("visible");
         settingsToggle.classList.add("open");
     }
+
+    finishOutput.innerHTML = finishSlider.value;
+    breakOutput.innerHTML = breakSlider.value;
+
+
+    finishSlider.addEventListener("input", function() {
+        finishOutput.textContent = `${this.value}%`;
+        setFinishVolume(this.value);
+    })
+
+    breakSlider.addEventListener("input", function() {
+        breakOutput.textContent = `${this.value}%`;
+        setBreakVolume(this.value);
+    })
 
     setting.addEventListener("click", () => {
         settingsMenu.classList.add("visible");
@@ -64,4 +84,5 @@ export function initSettings() {
     breakPreview.addEventListener("click", () => {
         playBreakSound();
     })
+
 }

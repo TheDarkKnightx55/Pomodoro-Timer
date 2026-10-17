@@ -16,6 +16,9 @@ const sounds = {
 let selectedFinishSound = "finish1";
 let selectedBreakSound = "break1";
 
+let breakVolume = 1;
+let finishVolume = 1;
+
 export function playFinishSound() {
     sounds[selectedFinishSound].play();
 }
@@ -30,4 +33,24 @@ export function setFinishSound(sound) {
 
 export function setBreakSound(sound) {
     selectedBreakSound = sound;
+}
+
+export function setBreakVolume(volume) {
+    breakVolume = volume / 100;
+
+    Object.keys(sounds)
+        .filter(name => name.startsWith("break"))
+        .forEach(name => {
+            sounds[name].volume = breakVolume
+        });
+}
+
+export function setFinishVolume(volume) {
+    finishVolume = volume / 100;
+
+    Object.keys(sounds)
+        .filter(name => name.startsWith("finish"))
+        .forEach(name => {
+            sounds[name].volume = finishVolume
+        });
 }
