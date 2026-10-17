@@ -31,8 +31,8 @@ export function initSettings() {
         settingsToggle.classList.add("open");
     }
 
-    finishOutput.innerHTML = finishSlider.value;
-    breakOutput.innerHTML = breakSlider.value;
+    finishOutput.textContent = `${finishSlider.value}%`;
+    breakOutput.textContent = `${breakSlider.value}%`;
 
 
     finishSlider.addEventListener("input", function() {
