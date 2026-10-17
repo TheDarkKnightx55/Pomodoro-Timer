@@ -1,4 +1,5 @@
 import {playBreakSound, playFinishSound, setBreakSound, setFinishSound, setBreakVolume, setFinishVolume, setFinishEnabled, setBreakEnabled} from "./sounds.js";
+import {setTheme} from "./themes.js";
 
 const setting = document.getElementById("setting");
 const cross = document.getElementById("cross");
@@ -20,6 +21,9 @@ const breakSlider = document.getElementById("break-slider");
 
 const finishOutput = document.getElementById("finish-output");
 const breakOutput = document.getElementById("break-output");
+
+// Theme settings
+const themeSelect = document.getElementById("theme-select");
 
 const DEV_MODE = true;
 
@@ -100,4 +104,8 @@ export function initSettings() {
         playBreakSound();
     })
 
+    // Theme settings
+    themeSelect.addEventListener("change", () => {
+        setTheme(themeSelect.value);
+    })
 }

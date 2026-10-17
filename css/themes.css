@@ -1,0 +1,35 @@
+
+/* Mint (Standard) */
+:root {
+
+    /* Hover Button Werte */
+    --focus-hover-color: color-mix(in srgb, var(--focus-color) 85%, black);
+    --break-hover-color: color-mix(in srgb, var(--break-color) 85%, black);
+    --stopwatch-hover-color: color-mix(in srgb, var(--stopwatch-color) 85%, black);
+    --button-hover-color: color-mix(in srgb, var(--button-color) 85%, black);
+}
+
+:root,
+[data-theme="mint"]{
+
+    --background-color: #EAFDCF;
+    --container-color: #FFFFFF;
+    --text-color: #2E294E;
+    --button-color: #2E294E;
+    --button-text-color: #FFFFFF;
+    --focus-color: #CE4760;
+    --break-color: #439775;
+    --stopwatch-color: #657ED4;
+
+    --border-color: #000000;
+    --grey: #808080FF;
+    --lightgrey: #D3D3D3FF;
+    --shadow-color: rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="tbd"] {
+
+
+}
+
+

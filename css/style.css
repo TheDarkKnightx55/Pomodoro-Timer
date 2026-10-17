@@ -1,7 +1,10 @@
 @import "settings.css";
+@import "themes.css";
 
 html {
     font-family: "Roboto Light", sans-serif;
+    color: var(--text-color);
+    background-color: var(--background-color);
 }
 
 h1 {
@@ -22,7 +25,10 @@ h1 {
     border-width: 2px;
     border-radius: 20px;
     border-style: solid;
-    border-color: black;
+    border-color: var(--border-color);
+
+    background-color: var(--container-color);
+    color: var(--text-color);
 
 }
 
@@ -56,32 +62,63 @@ button {
 
     border-width: 2px;
     border-radius: 10px;
-    border-color: black;
+    border-color: var(--border-color);
     border-style: solid;
 
-    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.6);
-
+    box-shadow: 0 8px 16px 0 var(--shadow-color);
     cursor: pointer;
+
+    background-color: var(--button-color);
+    color: var(--button-text-color);
+
+    &:hover {
+        background-color: var(--button-hover-color);
+    }
 }
+
+#focus.active {
+    background-color: var(--focus-color);
+}
+
+#focus:hover {
+    background-color: var(--focus-hover-color);
+}
+
+#break.active {
+    background-color: var(--break-color);
+}
+
+#break:hover {
+    background-color: var(--break-hover-color);
+}
+
+#stopwatch.active {
+    background-color: var(--stopwatch-color);
+}
+
+#stopwatch:hover {
+    background-color: var(--stopwatch-hover-color);
+}
+
 
 #divider {
     margin: 5px 5px 15px 5px;
     border-width: 2px;
     border-radius: 10px;
-    border-color: black;
+    border-color: var(--border-color);
     border-style: solid;
 }
 
 .small-divider {
     border-width: 1px;
-    border-color: black;
+    border-color: var(--border-color);
     border-style: solid;
     margin: 0 10px 0 0;
 }
 
 .tiny-divider {
     border-width: 1px;
-    border-color: gray;
+    border-color: var(--grey);
     border-style: solid;
     margin: 0 10px 0 20px;
 }
