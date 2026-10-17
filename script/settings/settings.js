@@ -1,4 +1,4 @@
-import { setBreakSound, setFinishSound} from "./sounds.js";
+import {playBreakSound, playFinishSound, setBreakSound, setFinishSound} from "./sounds.js";
 
 const setting = document.getElementById("setting");
 const cross = document.getElementById("cross");
@@ -7,6 +7,9 @@ const settingsToggle = document.getElementById("settings-toggle");
 
 const finishSelect = document.getElementById("finish-sound");
 const breakSelect = document.getElementById("break-sound");
+
+const finishPreview = document.getElementById("preview-finish");
+const breakPreview = document.getElementById("preview-break");
 
 const DEV_MODE = true;
 
@@ -53,4 +56,12 @@ export function initSettings() {
     breakSelect.addEventListener("change", () => {
         setBreakSound(breakSelect.value);
     });
+
+    finishPreview.addEventListener("click", () => {
+        playFinishSound();
+    });
+
+    breakPreview.addEventListener("click", () => {
+        playBreakSound();
+    })
 }
