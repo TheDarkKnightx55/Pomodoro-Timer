@@ -10,6 +10,7 @@ html {
 h1 {
     display: flex;
     justify-content: center;
+    color: var(--text-color);
 }
 
 .pomodoro-container {

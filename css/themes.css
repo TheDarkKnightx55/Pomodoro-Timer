@@ -27,9 +27,26 @@
     --shadow-color: rgba(0, 0, 0, 0.6);
 }
 
-[data-theme="tbd"] {
+[data-theme="blue-green"] {
 
+    --primary: #15292e;
+    --secondary: #074047;
+    --tertiary: #1C8585;
+    --fourth: #1DA27E;
+    --fifth: #85ffc7;
+
+    --background-color: var(--secondary);
+    --container-color: #FFFFFF;
+    --text-color: var(--primary);
+    --button-color: var(--primary);
+    --button-text-color: #FFFFFF;
+    --focus-color: var(--fourth);
+    --break-color: var(--fourth);
+    --stopwatch-color: var(--fourth);
+
+    --border-color: #000000;
+    --grey: #808080FF;
+    --lightgrey: #D3D3D3FF;
+    --shadow-color: rgba(0, 0, 0, 0.6);
 
 }
-
-
