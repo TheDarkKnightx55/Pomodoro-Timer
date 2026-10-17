@@ -16,8 +16,19 @@ const sounds = {
 let selectedFinishSound = "finish1";
 let selectedBreakSound = "break1";
 
+let finishEnabled = true;
+let breakEnabled = true;
+
 let breakVolume = 1;
 let finishVolume = 1;
+
+export function setFinishEnabled(enabled){
+    finishEnabled = enabled;
+}
+
+export function setBreakEnabled(enabled){
+    breakEnabled = enabled;
+}
 
 export function playFinishSound() {
     sounds[selectedFinishSound].play();
@@ -25,6 +36,18 @@ export function playFinishSound() {
 
 export function playBreakSound() {
     sounds[selectedBreakSound].play();
+}
+
+export function playFinishSoundIfEnabled() {
+    if (finishEnabled) {
+        playFinishSound();
+    }
+}
+
+export function playBreakSoundIfEnabled() {
+    if (breakEnabled) {
+        playBreakSound();
+    }
 }
 
 export function setFinishSound(sound) {

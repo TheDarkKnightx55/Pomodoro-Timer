@@ -1,4 +1,4 @@
-import { playBreakSound, playFinishSound} from "./settings/sounds.js";
+import { playBreakSoundIfEnabled, playFinishSoundIfEnabled} from "./settings/sounds.js";
 
 const timeInput = document.getElementById("time");
 let timeLeft = 25 * 60;
@@ -12,6 +12,7 @@ const stopwatchButton = document.getElementById("stopwatch");
 const startButton = document.getElementById("start");
 const stopButton = document.getElementById("stop");
 const resetButton = document.getElementById("reset");
+
 const totalTime = document.getElementById("total-time");
 
 export function initTimer() {
@@ -33,9 +34,9 @@ export function initTimer() {
             timerInterval = null;
 
             if (focusButton.classList.contains("active")) {
-                playFinishSound();
+                playFinishSoundIfEnabled();
             } else if (breakButton.classList.contains("active")) {
-                playBreakSound();
+                playBreakSoundIfEnabled();
             }
             return
         }

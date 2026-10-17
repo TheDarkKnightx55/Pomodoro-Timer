@@ -1,9 +1,13 @@
-import {playBreakSound, playFinishSound, setBreakSound, setFinishSound, setBreakVolume, setFinishVolume} from "./sounds.js";
+import {playBreakSound, playFinishSound, setBreakSound, setFinishSound, setBreakVolume, setFinishVolume, setFinishEnabled, setBreakEnabled} from "./sounds.js";
 
 const setting = document.getElementById("setting");
 const cross = document.getElementById("cross");
 const settingsMenu = document.getElementById("settings-menu");
 const settingsToggle = document.getElementById("settings-toggle");
+
+// Sound settings
+const finishActive = document.getElementById("finish-check");
+const breakActive = document.getElementById("break-check");
 
 const finishSelect = document.getElementById("finish-sound");
 const breakSelect = document.getElementById("break-sound");
@@ -31,20 +35,6 @@ export function initSettings() {
         settingsToggle.classList.add("open");
     }
 
-    finishOutput.textContent = `${finishSlider.value}%`;
-    breakOutput.textContent = `${breakSlider.value}%`;
-
-
-    finishSlider.addEventListener("input", function() {
-        finishOutput.textContent = `${this.value}%`;
-        setFinishVolume(this.value);
-    })
-
-    breakSlider.addEventListener("input", function() {
-        breakOutput.textContent = `${this.value}%`;
-        setBreakVolume(this.value);
-    })
-
     setting.addEventListener("click", () => {
         settingsMenu.classList.add("visible");
         settingsToggle.classList.add("open");
@@ -67,6 +57,31 @@ export function initSettings() {
         if (event.key === 'Escape') {
             closeSettings();
         }
+    })
+
+    // Sounds settings
+    setFinishEnabled(finishActive.checked);
+    setBreakEnabled(breakActive.checked);
+
+    finishActive.addEventListener("change", () => {
+        setFinishEnabled(finishActive.checked);
+    });
+
+    breakActive.addEventListener("change", () => {
+        setBreakEnabled(breakActive.checked);
+    });
+
+    finishOutput.textContent = `${finishSlider.value}%`;
+    breakOutput.textContent = `${breakSlider.value}%`;
+
+    finishSlider.addEventListener("input", function() {
+        finishOutput.textContent = `${this.value}%`;
+        setFinishVolume(this.value);
+    })
+
+    breakSlider.addEventListener("input", function() {
+        breakOutput.textContent = `${this.value}%`;
+        setBreakVolume(this.value);
     })
 
     finishSelect.addEventListener("change", () => {
