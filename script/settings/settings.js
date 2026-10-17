@@ -1,7 +1,12 @@
+import { setBreakSound, setFinishSound} from "./sounds.js";
+
 const setting = document.getElementById("setting");
 const cross = document.getElementById("cross");
 const settingsMenu = document.getElementById("settings-menu");
 const settingsToggle = document.getElementById("settings-toggle");
+
+const finishSelect = document.getElementById("finish-sound");
+const breakSelect = document.getElementById("break-sound");
 
 const DEV_MODE = true;
 
@@ -40,4 +45,12 @@ export function initSettings() {
             closeSettings();
         }
     })
+
+    finishSelect.addEventListener("change", () => {
+        setFinishSound(finishSelect.value);
+    });
+
+    breakSelect.addEventListener("change", () => {
+        setBreakSound(breakSelect.value);
+    });
 }

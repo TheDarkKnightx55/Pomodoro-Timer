@@ -3,8 +3,19 @@
 ## 0. Attributions
 
 ### Audio
-- [finish sound](https://pixabay.com/sound-effects/search/finish/) "piglevelwin2" created by freesound_community
-- [break sound](https://pixabay.com/sound-effects/search/pause/) "Copper Bell Ding 25" created by floraphonic
+- [finish_1](https://pixabay.com/sound-effects) "piglevelwin2" created by freesound_community
+- [finish_2](https://pixabay.com/sound-effects) "success 1" created by freesound_community
+- [finish_3](https://pixabay.com/sound-effects) "Bonus Points" created by Liecio
+- [finish_4](https://pixabay.com/sound-effects) "Sucess/Finish UI sound effect" created by Nomagician
+- [finish_5](https://pixabay.com/sound-effects) "Winner game sound." created by PuyoPuyoMegaFan1234
+
+
+- [break_1](https://pixabay.com/sound-effects) "Copper Bell Ding 25" created by floraphonic
+- [break_2](https://pixabay.com/sound-effects) "done" created by DenielCZ
+- [break_3](https://pixabay.com/sound-effects) "Sound Alert Device / Turn On / Turn Off / Win / Done @chakong.audio" created by CHAKONG
+- [break_4](https://pixabay.com/sound-effects) "Pause Piano Sound" created by freesound_community
+- [break_5](https://pixabay.com/sound-effects) "VIDEO GAME PUASE SFX" created by ROHHSADOTCOM
+
 ### Icons
 - [setting](https://www.flaticon.com/free-icon/setting_2040504?term=setting&page=1&position=2&origin=search&related_id=2040504) created by Magnific
 - [cross](https://www.flaticon.com/free-icon/close_2997911?term=cross&page=1&position=35&origin=search&related_id=2997911) created by Fuzzee
