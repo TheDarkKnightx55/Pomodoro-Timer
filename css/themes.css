@@ -1,8 +1,16 @@
-
-/* Mint (Standard) */
 :root {
 
+    --color-coral: #CE4760;
+    --color-pink: #FFBFB7;
+    --color-pale-green: #EAFDCF;
+    --color-green: #439775;
+    --color-violet: #2E294E;
+
     /* Hover Button Werte */
+
+    --focus-color: var(--color-coral);
+    --break-color: var(--color-green);
+    --stopwatch-color: #657ED4;
     --focus-hover-color: color-mix(in srgb, var(--focus-color) 85%, black);
     --break-hover-color: color-mix(in srgb, var(--break-color) 85%, black);
     --stopwatch-hover-color: color-mix(in srgb, var(--stopwatch-color) 85%, black);
@@ -12,7 +20,7 @@
 }
 
 :root,
-[data-theme="mint"]{
+[data-theme="light"]{
 
     --background-color: #EAFDCF;
     --container-color: #FFFFFF;
@@ -29,7 +37,7 @@
     --shadow-color: rgba(0, 0, 0, 0.6);
 }
 
-[data-theme="blue-green"] {
+[data-theme="dark"] {
 
     --primary: #15292e;
     --secondary: #074047;
