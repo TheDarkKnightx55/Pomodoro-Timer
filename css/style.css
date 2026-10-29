@@ -2,129 +2,121 @@
 @import "themes.css";
 
 :root {
-    --my-transition:                transform 0.3s ease, background-color 0.3s ease;
-    --my-box-shadow:                0 4px 8px 0 rgba(0, 0, 0, 0.2);
-    --my-text-shadow:               2px 2px rgba(0, 0, 0, 0.2);
-    --my-radius:                    25px;
-}
-
-html {
-    font-family: "Roboto Light", sans-serif;
-    color: var(--text-color);
-    background-color: var(--background-color);
+    --my-transition:            transform 0.3s ease, background-color 0.3s ease;
+    --my-box-shadow:            0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    --my-button-radius:         25px;
+    --my-radius:                25px;
+    font-family:                "Roboto Medium", sans-serif;
 }
 
 h1 {
-    display: flex;
-    justify-content: center;
-    color: var(--text-color);
+    color:                      var(--text-color);
 }
 
 .pomodoro-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    flex-direction:             column;
+    align-items:                center;
 
-    width: 70%;
-    padding: 10px;
-    margin: 0 auto;
+    width:                      70%;
+    height:                     532px;
+    padding:                    10px;
+    margin:                     0 auto;
 
-    border-width: 2px;
-    border-radius: 20px;
-    border-style: solid;
-    border-color: var(--border-color);
-
-    background-color: var(--container-color);
-    color: var(--text-color);
-
+    background-color:           #FFFFFF;
+    color:                      var(--text-color);
 }
 
 #time {
-    padding: 5px;
-    margin: 10px;
-    text-align: center;
+    width:                      100%;
+    padding:                    5px;
+    margin:                     10px;
+
+    font-family:                bold, sans-serif;
+    font-size:                  140px;
+    text-align:                 center;
+    background-color:           var(--color-light-violet);
+    color:                      var(--text-color);
 }
 
+.pomodoro-container,
+#time,
+button {
+    border-width:               1px;
+    border-radius:              var(--my-radius);
+    border-style:               solid;
+    border-color:               var(--color-border);
+}
+
+h1,
 #session,
 #timer,
 .buttons,
+.pomodoro-container,
 #total-time {
-    display: flex;
-    justify-content: center;
+    display:                    flex;
+    justify-content:            center;
+}
+
+#total-time {
+    color:                      var(--text-color);
 }
 
 #timer {
-    margin: 10px
+    margin:                     10px;
 }
 
-#total-time,
-#timer {
-    font-family: "Roboto Light", sans-serif;
+#settings-toggle {
+    position:                   fixed;
+    top:                        0;
+    right:                      0;
 
+    width:                      50px;
+    height:                     50px;
+
+    z-index:                    10;
 }
 
 button {
-    background-color:               var(--lightgrey);
-    border:                         1px solid var(--darkgrey);
-    box-shadow:                     var(--my-box-shadow);
-    border-radius:                  var(--my-radius);
-    padding:                        15px;
-    margin:                         20px;
-    width:                          30%;
-    transform:                      translateY(0px);
-    transition:                     var(--my-transition);
-    cursor:                         pointer;
+    background-color:           var(--button-color);
+    color:                      #FFFFFF;
+    font-size:                  20px;
+
+    padding:                    15px;
+    margin:                     20px;
+    width:                      250px;
+    height:                     65px;
+
+    transform:                  translateY(0px);
+    transition:                 var(--my-transition);
+    cursor:                     pointer;
 
     &:hover{
-        transform:                  translateY(-5px);
-        transition:                 var(--my-transition);
+        transform:              translateY(-5px);
+        transition:             var(--my-transition);
+        background-color:       var(--button-hover-color);
     }
 }
 
 #focus.active {
-    background-color: var(--focus-color);
+    background-color:           var(--focus-color);
 }
 
 #focus:hover {
-    background-color: var(--focus-hover-color);
+    background-color:           var(--focus-hover-color);
 }
 
 #break.active {
-    background-color: var(--break-color);
+    background-color:           var(--break-color);
 }
 
 #break:hover {
-    background-color: var(--break-hover-color);
+    background-color:           var(--break-hover-color);
 }
 
 #stopwatch.active {
-    background-color: var(--stopwatch-color);
+    background-color:           var(--stopwatch-color);
 }
 
 #stopwatch:hover {
-    background-color: var(--stopwatch-hover-color);
-}
-
-
-#divider {
-    margin: 5px 5px 15px 5px;
-    border-width: 2px;
-    border-radius: 10px;
-    border-color: var(--border-color);
-    border-style: solid;
-}
-
-.small-divider {
-    border-width: 1px;
-    border-color: var(--border-color);
-    border-style: solid;
-    margin: 0 10px 0 0;
-}
-
-.tiny-divider {
-    border-width: 1px;
-    border-color: var(--grey);
-    border-style: solid;
-    margin: 0 10px 0 20px;
+    background-color:           var(--stopwatch-hover-color);
 }

@@ -1,186 +1,208 @@
-#settings-toggle {
-    position: fixed;
-    top: 0;
-    right: 0;
-
-    width: 50px;
-    height: 50px;
-
-    z-index: 10;
-}
-
 #setting,
 #cross {
-    position: absolute;
-    top: 15px;
-    right: 10px;
+    position:                   absolute;
+    top:                        15px;
+    right:                      10px;
 
-    width: 50px;
-    height: 50px;
+    width:                      35px;
+    height:                     35px;
 
-    cursor: pointer;
-    transition: all 1s;
+    cursor:                     pointer;
+    transition:                 all 1s;
 
     &:hover {
-        width: 60px;
-        height: 60px;
-
-        top: 10px;
-        right: 5px;
-
-        transform: rotate(20deg);
-        transition-duration: 1s;
+        transform:              rotate(20deg);
+        transition-duration:    1s;
     }
 }
 
 #cross {
-    display: none;
+    display:                    none;
 }
 
 #settings-menu {
-    display: none;
+    display:                    none;
+    color:                      var(--text-color);
+}
+
+.setting-content,
+.settings-option,
+.setting-option-content {
+    display:                    flex;
+    flex-direction:             column;
+}
+
+
+#settings-menu.visible,
+.settings-option,
+.theme,
+.sound,
+#focus-sound,
+#break-sound {
+    border-width:               1px;
+    border-radius:              var(--my-radius);
+    border-style:               solid;
+    border-color:               var(--color-border);
 }
 
 #settings-menu.visible {
-    position: fixed;
-    right: 0;
-    top: 0;
+    display:                    block;
+    position:                   fixed;
+    right:                      0;
+    top:                        0;
+    padding:                    15px;
 
-    height: 100%;
-    width: 400px;
+    height:                     100%;
+    width:                      400px;
 
-    display: block;
-    padding: 15px;
-
-    border-width: 2px 0 2px 2px;
-    border-radius: 20px 0 0 20px;
-    border-style: solid;
-    border-color: var(--border-color);
-    background-color: var(--lightgrey);
+    background-color:           var(--color-light-violet);
+    z-index:                    1;
 }
 
 #settings-toggle.open #setting {
-    display: none;
+    display:                    none;
 }
 
 #settings-toggle.open #cross {
-    display: block;
+    display:                    block;
 }
 
 .setting-content {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
+    gap:                        10px;
 }
 
 .settings-option {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    border-width: 2px;
-    border-radius: 20px;
-    border-style: solid;
-    border-color: var(--border-color);
-
+    align-items:                center;
+    background-color:           #FFFFFF;
+    border-radius:              10px;
 }
 
 .settings-option-title {
-    display: flex;
-    flex-direction: row;
-    align-self: flex-start;
+    display:                    flex;
+    flex-direction:             row;
+    align-self:                 flex-start;
+    width:                      90%;
+    padding:                    10px 20px 10px 20px;
 
-    width: 100%;
-    padding: 10px 20px 10px 20px;
+    font-family:                "Roboto Medium", sans-serif;
+    font-size:                  20px;
 
-    font-weight: bold;
-    font-size: 20px;
-
-    cursor: pointer;
+    cursor:                     pointer;
 
     & span {
-        padding-left: 5px;
+        padding-left:           5px;
+    }
+
+    &:hover {
+        background-color:       var(--color-hover);
+        border-radius:          10px;
     }
 }
 
 .settings-arrow {
-    height: 15px;
-    width: 15px;
-    transition: all 1s;
-    align-self: center;
+    height:                     15px;
+    width:                      15px;
+    transition:                 all 1s;
+    align-self:                 center;
 
     & :active {
-        transform: rotate(90deg);
+        transform:              rotate(90deg);
     }
 }
 
 .setting-option-content {
-    display: flex;
-    flex-grow: 1;
-    flex-direction: column;
+    flex-grow:                  1;
 
-    width: 100%;
-    gap: 5px;
+    width:                      100%;
+    gap:                        10px;
 }
 
-.settings-sub-option {
-    display: flex;
-    flex-direction: row;
-    flex-grow: 1;
+.theme,
+.sound {
+    display:                    flex;
+    flex-direction:             row;
+    flex-grow:                  1;
+    justify-content:            space-between;
+    gap:                        5px;
 
-    background-color: lightblue;
-    border-width: 2px;
-    border-radius: 20px;
+    padding:                    10px;
+    margin:                     0 10px 0 10px;
 
-    padding: 10px;
-    margin: 0 10px 0 30px;
-
-    justify-content: space-between;
-    gap: 5px;
+    background-color:           var(--color-light-violet);
+    border-radius:              20px;
 
     &:last-child {
-        margin-bottom: 10px;
+        margin-bottom:          10px;
     }
 
-    &:first-child {
-        margin-top: -5px;
+    & > label {
+        margin-left:            5px;
     }
 
-}
-
-.sub-option-title {
-    display: flex;
-    flex-direction: row;
-    align-self: flex-start;
-
-    font-weight: bold;
-    margin-top: 0;
-
-    & span {
-        padding-left: 5px;
-    }
-}
-
-.settings-option-checkmark {
-    display: flex;
-    flex-direction: row;
-
-    margin: 0 5px 0 5px;
-    padding-left: 15px;
 }
 
 .sound {
-    display: flex;
-    flex-direction: row;
-    align-self: flex-start;
+    display:                    flex;
+    flex-direction:             column;
+}
+
+.settings-sub-option {
+    display:                    flex;
+}
+
+.sub-option-title {
+    display:                    flex;
+    flex-direction:             row;
+    align-self:                 flex-start;
+
+    font-weight:                bold;
+    margin-top:                 0;
+
+    & span {
+        padding-left:           5px;
+    }
+}
+
+.slide-container {
+    display:                    flex;
+    align-items:                center;
+    width:                      100%;
+    gap:                        5px;
+}
+
+.slider {
+    flex:                       1;
+}
+
+#break-slider {
+    accent-color:               var(--break-color);
+}
+
+#focus-slider {
+    accent-color:               var(--focus-color);
+}
+
+#focus-sound,
+#break-sound {
+    height:                     40px;
+    padding:                    10px;
+
+    background-color:           #FFFFFF;
+    color:                      var(--text-color);
+
+    border-radius:              20px;
 }
 
 .audio {
-    align-self: center;
-    height: 20px;
-    width: 20px;
-    margin-left: 15px;
+    align-self:                 center;
+    margin-left:                15px;
+    height:                     20px;
+    width:                      20px;
+    cursor:                     pointer;
+}
 
-    cursor: pointer;
-
+#divider {
+    margin:                     5px 5px 15px 5px;
+    height:                     2px;
+    background-color:           var(--color-border);
 }

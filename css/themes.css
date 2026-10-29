@@ -1,62 +1,42 @@
 :root {
 
+    /* Light */
     --color-coral: #CE4760;
     --color-pink: #FFBFB7;
     --color-pale-green: #EAFDCF;
     --color-green: #439775;
+    --color-blue: #657ED4;
     --color-violet: #2E294E;
 
-    /* Hover Button Werte */
-
-    --focus-color: var(--color-coral);
-    --break-color: var(--color-green);
-    --stopwatch-color: #657ED4;
-    --focus-hover-color: color-mix(in srgb, var(--focus-color) 85%, black);
-    --break-hover-color: color-mix(in srgb, var(--break-color) 85%, black);
-    --stopwatch-hover-color: color-mix(in srgb, var(--stopwatch-color) 85%, black);
-    --button-hover-color: color-mix(in srgb, var(--button-color) 85%, black);
-    --darkgrey:                 rgba(140, 140, 140);
+    --color-light-violet: #F3F2FF;
+    --grey: #D9D9D9;
 
 }
 
 :root,
 [data-theme="light"]{
+    background-color: var(--color-pale-green);
 
-    --background-color: #EAFDCF;
-    --container-color: #FFFFFF;
-    --text-color: #2E294E;
-    --button-color: #2E294E;
-    --button-text-color: #FFFFFF;
-    --focus-color: #CE4760;
-    --break-color: #439775;
-    --stopwatch-color: #657ED4;
+    --text-color: var(--color-violet);
+    --container-color: var(--color-light-violet);
+    --color-border: rgba(46, 41, 78, 0.16);
+    --color-hover: #BDB8E0;
 
-    --border-color: #000000;
-    --grey: #808080FF;
-    --lightgrey: #D3D3D3FF;
-    --shadow-color: rgba(0, 0, 0, 0.6);
+    --button-color: var(--color-violet);
+    --button-hover-color: #4F4686;
+
+    --focus-color: var(--color-coral);
+    --focus-hover-color: #A83349;
+
+    --break-color: var(--color-green);
+    --break-hover-color: #34755A;
+
+    --stopwatch-color: var(--color-blue);
+    --stopwatch-hover-color: #3858C7;
 }
 
 [data-theme="dark"] {
 
-    --primary: #15292e;
-    --secondary: #074047;
-    --tertiary: #1C8585;
-    --fourth: #1DA27E;
-    --fifth: #85ffc7;
 
-    --background-color: var(--secondary);
-    --container-color: #FFFFFF;
-    --text-color: var(--primary);
-    --button-color: var(--primary);
-    --button-text-color: #FFFFFF;
-    --focus-color: var(--fourth);
-    --break-color: var(--fourth);
-    --stopwatch-color: var(--fourth);
-
-    --border-color: #000000;
-    --grey: #808080FF;
-    --lightgrey: #D3D3D3FF;
-    --shadow-color: rgba(0, 0, 0, 0.6);
 
 }
