@@ -34,7 +34,7 @@
             </div>
 
             <div class="setting-option-content">
-                <div class="settings-sub-option">
+                <div class="theme">
                     <label for="theme-select">Choose a Theme</label>
                     <select id="theme-select" name="theme-sound">
                         <option value="light">Light</option>
@@ -43,71 +43,71 @@
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="settings-option">
-        <div class="settings-option-title">
-            <img class="settings-arrow" src="icons/arrow.png" alt="Arrow icon">
-            <span>Sounds</span>
-        </div>
-
-        <div class="setting-option-content">
-
-            <div class="settings-sub-option">
+        <div class="settings-option">
+            <div class="settings-option-title">
+                <img class="settings-arrow" src="icons/arrow.png" alt="Arrow icon">
+                <span>Sounds</span>
+            </div>
+            <div class="setting-option-content">
                 <div class="sound">
-                    <label>
-                        <input type="checkbox" id="finish-check" checked>
-                        Finish Sound
-                    </label>
-                    <img id="preview-finish" class="audio" src="icons/speaker_audio.png" alt="Speaker audio icon">
+                    <div class="settings-sub-option">
+                        <label>
+                            <input type="checkbox" id="focus-check" checked>
+                            Focus Sound
+                        </label>
+                        <img id="preview-focus" class="audio" src="icons/speaker_audio.png" alt="Speaker audio icon">
+                    </div>
+                    <select id="focus-sound" name="focus-sound">
+                        <option value="focus1">Sound 1</option>
+                        <option value="focus2">Sound 2</option>
+                        <option value="focus3">Sound 3</option>
+                        <option value="focus4">Sound 4</option>
+                        <option value="focus5">Sound 5</option>
+                    </select>
+                    <div class="slide-container">
+                        <input type="range" min="0" max="100" value="100" class="slider" id="focus-slider">
+                        <div id="focus-output"></div>
+                    </div>
                 </div>
-                <select id="finish-sound" name="finish-sound">
-                    <option value="finish1">Sound 1</option>
-                    <option value="finish2">Sound 2</option>
-                    <option value="finish3">Sound 3</option>
-                    <option value="finish4">Sound 4</option>
-                    <option value="finish5">Sound 5</option>
-                </select>
-                <div class="slidecontainer">
-                    <input type="range" min="0" max="100" value="100" class="slider" id="finish-slider">
-                    <div id="finish-output"></div>
+                <div class="sound">
+
+                    <div class="settings-sub-option">
+
+                        <label>
+                            <input type="checkbox" id="break-check" checked>
+                            Break Sound
+                        </label>
+                        <img id="preview-break" class="audio" src="icons/speaker_audio.png" alt="Speaker audio icon">
+                    </div>
+
+                    <select id="break-sound" name="break-sound">
+                        <option value="break1">Sound 1</option>
+                        <option value="break2">Sound 2</option>
+                        <option value="break3">Sound 3</option>
+                        <option value="break4">Sound 4</option>
+                        <option value="break5">Sound 5</option>
+                    </select>
+
+                    <div class="slide-container">
+                        <input type="range" min="0" max="100" value="100" class="slider" id="break-slider">
+                        <div id="break-output">100%</div>
+                    </div>
                 </div>
             </div>
+        </div>
 
-            <div class="settings-sub-option">
-                <div class="sound">
-                    <label>
-                        <input type="checkbox" id="break-check" checked>
-                        Break Sound
-                    </label>
-                    <img id="preview-break" class="audio" src="icons/speaker_audio.png" alt="Speaker audio icon">
-                </div>
-
-                <select id="break-sound" name="break-sound">
-                    <option value="break1">Sound 1</option>
-                    <option value="break2">Sound 2</option>
-                    <option value="break3">Sound 3</option>
-                    <option value="break4">Sound 4</option>
-                    <option value="break5">Sound 5</option>
-                </select>
-
-                <div class="slidecontainer">
-                    <input type="range" min="0" max="100" value="100" class="slider" id="break-slider">
-                    <div id="break-output">100%</div>
-                </div>
+        <div class="settings-option">
+            <div class="settings-option-title">
+                <img class="settings-arrow" src="icons/arrow.png" alt="Arrow icon">
+                <span>Styling</span>
             </div>
-
         </div>
+
     </div>
 
-    <div class="settings-option">
-        <div class="settings-option-title">
-            <img class="settings-arrow" src="icons/arrow.png" alt="Arrow icon">
-            <span>Styling</span>
-        </div>
-    </div>
 </div>
-</div>
+
 <div class="pomodoro-container">
     <div id="session">
         <button id="focus">Focus!</button>

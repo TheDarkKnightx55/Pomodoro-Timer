@@ -1,4 +1,4 @@
-import { playBreakSoundIfEnabled, playFinishSoundIfEnabled} from "./settings/sounds.js";
+import { playBreakSoundIfEnabled, playFocusSoundIfEnabled} from "./settings/sounds.js";
 
 const timeInput = document.getElementById("time");
 let timeLeft = 25 * 60;
@@ -34,7 +34,7 @@ export function initTimer() {
             timerInterval = null;
 
             if (focusButton.classList.contains("active")) {
-                playFinishSoundIfEnabled();
+                playFocusSoundIfEnabled();
             } else if (breakButton.classList.contains("active")) {
                 playBreakSoundIfEnabled();
             }

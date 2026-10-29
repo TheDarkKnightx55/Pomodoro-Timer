@@ -1,4 +1,4 @@
-import {playBreakSound, playFinishSound, setBreakSound, setFinishSound, setBreakVolume, setFinishVolume, setFinishEnabled, setBreakEnabled} from "./sounds.js";
+import {playBreakSound, playFocusSound, setBreakSound, setFocusSound, setBreakVolume, setFocusVolume, setFocusEnabled, setBreakEnabled} from "./sounds.js";
 import {setTheme} from "./themes.js";
 
 const setting = document.getElementById("setting");
@@ -7,19 +7,19 @@ const settingsMenu = document.getElementById("settings-menu");
 const settingsToggle = document.getElementById("settings-toggle");
 
 // Sound settings
-const finishActive = document.getElementById("finish-check");
+const focusActive = document.getElementById("focus-check");
 const breakActive = document.getElementById("break-check");
 
-const finishSelect = document.getElementById("finish-sound");
+const focusSelect = document.getElementById("focus-sound");
 const breakSelect = document.getElementById("break-sound");
 
-const finishPreview = document.getElementById("preview-finish");
+const focusPreview = document.getElementById("preview-focus");
 const breakPreview = document.getElementById("preview-break");
 
-const finishSlider = document.getElementById("finish-slider");
+const focusSlider = document.getElementById("focus-slider");
 const breakSlider = document.getElementById("break-slider");
 
-const finishOutput = document.getElementById("finish-output");
+const focusOutput = document.getElementById("focus-output");
 const breakOutput = document.getElementById("break-output");
 
 // Theme settings
@@ -64,23 +64,23 @@ export function initSettings() {
     })
 
     // Sounds settings
-    setFinishEnabled(finishActive.checked);
+    setFocusEnabled(focusActive.checked);
     setBreakEnabled(breakActive.checked);
 
-    finishActive.addEventListener("change", () => {
-        setFinishEnabled(finishActive.checked);
+    focusActive.addEventListener("change", () => {
+        setFocusEnabled(focusActive.checked);
     });
 
     breakActive.addEventListener("change", () => {
         setBreakEnabled(breakActive.checked);
     });
 
-    finishOutput.textContent = `${finishSlider.value}%`;
+    focusOutput.textContent = `${focusSlider.value}%`;
     breakOutput.textContent = `${breakSlider.value}%`;
 
-    finishSlider.addEventListener("input", function() {
-        finishOutput.textContent = `${this.value}%`;
-        setFinishVolume(this.value);
+    focusSlider.addEventListener("input", function() {
+        focusOutput.textContent = `${this.value}%`;
+        setFocusVolume(this.value);
     })
 
     breakSlider.addEventListener("input", function() {
@@ -88,16 +88,16 @@ export function initSettings() {
         setBreakVolume(this.value);
     })
 
-    finishSelect.addEventListener("change", () => {
-        setFinishSound(finishSelect.value);
+    focusSelect.addEventListener("change", () => {
+        setFocusSound(focusSelect.value);
     });
 
     breakSelect.addEventListener("change", () => {
         setBreakSound(breakSelect.value);
     });
 
-    finishPreview.addEventListener("click", () => {
-        playFinishSound();
+    focusPreview.addEventListener("click", () => {
+        playFocusSound();
     });
 
     breakPreview.addEventListener("click", () => {
