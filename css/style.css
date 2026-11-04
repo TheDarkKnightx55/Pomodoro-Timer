@@ -59,6 +59,7 @@ h1,
 
 #total-time {
     color:                      var(--text-color);
+    font-size:                  22px;
 }
 
 #timer {
@@ -90,6 +91,7 @@ button {
     transition:                 var(--my-transition);
     cursor:                     pointer;
     border-radius:              var(--my-button-radius);
+    box-shadow:                 var(--my-box-shadow);
 
     &:hover{
         transform:              translateY(-5px);
