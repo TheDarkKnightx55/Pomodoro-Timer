@@ -5,6 +5,7 @@ const setting = document.getElementById("setting");
 const cross = document.getElementById("cross");
 const settingsMenu = document.getElementById("settings-menu");
 const settingsToggle = document.getElementById("settings-toggle");
+const settingTitles = document.querySelectorAll(".settings-option-title");
 
 // Sound settings
 const focusActive = document.getElementById("focus-check");
@@ -39,6 +40,7 @@ export function initSettings() {
         settingsToggle.classList.add("open");
     }
 
+    // Setting menu
     setting.addEventListener("click", () => {
         settingsMenu.classList.add("visible");
         settingsToggle.classList.add("open");
@@ -61,6 +63,17 @@ export function initSettings() {
         if (event.key === 'Escape') {
             closeSettings();
         }
+    })
+
+
+    // Setting options
+    settingTitles.forEach(title => {
+        title.addEventListener("click", () => {
+            const content = title.nextElementSibling;
+
+            content.classList.toggle("visible");
+            title.classList.toggle("active");
+        })
     })
 
     // Sounds settings
