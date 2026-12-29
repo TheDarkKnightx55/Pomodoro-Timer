@@ -35,6 +35,7 @@
 #settings-menu.visible,
 .settings-option,
 .theme,
+#theme-select,
 .sound,
 #focus-sound,
 #break-sound {
@@ -54,7 +55,7 @@
     height:                     100%;
     width:                      400px;
 
-    background-color:           var(--color-light-violet);
+    background-color:           var(--settings-color);
     z-index:                    1;
     border-radius:              20px 0 0 20px;
     color:                      var(--text-color);
@@ -75,7 +76,7 @@
 
 .settings-option {
     align-items:                center;
-    background-color:           #FFFFFF;
+    background-color:           var(--settings-option-color);
     border-radius:              10px;
 }
 
@@ -96,7 +97,7 @@
     }
 
     &:hover {
-        background-color:       var(--color-hover);
+        background-color:       var(--settings-hover-color);
         border-radius:          10px;
     }
 }
@@ -137,7 +138,7 @@
     padding:                    10px;
     margin:                     10px 10px 0 10px;
 
-    background-color:           var(--color-light-violet);
+    background-color:           var(--settings-sub-color);
     border-radius:              20px;
 
     &:last-child {
@@ -192,15 +193,22 @@
 }
 
 #focus-sound,
-#break-sound {
+#break-sound,
+#theme-select {
     height:                     40px;
     padding:                    10px;
 
-    background-color:           #FFFFFF;
+    background-color:           var(--settings-option-color);
     color:                      var(--text-color);
 
     border-radius:              10px;
 }
+
+#theme-label {
+    align-self:                  center;
+}
+
+
 
 .audio {
     align-self:                 center;
@@ -225,7 +233,7 @@ input[type="checkbox"] {
     border:                     2px solid var(--color-border);
     border-radius:              5px;
 
-    background-color:           #FFFFFF;
+    background-color:           var(--settings-option-color);
     cursor:                     pointer;
 
     vertical-align:             center;
@@ -233,15 +241,15 @@ input[type="checkbox"] {
 }
 
 input[type="checkbox"]:checked {
-    background-color:           var(--button-hover-color);
-    border-color:               var(--button-hover-color);
+    background-color:           var(--settings-checked-color);
+    border-color:               var(--settings-color);
 }
 
 input[type="checkbox"]:checked::after {
     content:                    "✓";
     display:                    block;
 
-    color:                      #FFFFFF;
+    color:                      white;
     font-size:                  13px;
     font-weight:                bold;
     text-align:                 center;
@@ -249,6 +257,6 @@ input[type="checkbox"]:checked::after {
 }
 
 select option:checked {
-    background-color:           var(--color-light-violet);
+    background-color:           var(--settings-select-option);
     color:                      var(--text-color);
 }

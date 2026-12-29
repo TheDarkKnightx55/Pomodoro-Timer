@@ -1,42 +1,83 @@
 :root {
 
-    /* Light */
-    --color-coral: #CE4760;
-    --color-pink: #FFBFB7;
-    --color-pale-green: #EAFDCF;
-    --color-green: #439775;
-    --color-blue: #657ED4;
-    --color-violet: #2E294E;
+    /* main colors */
+    --color-violet-1: #191625;
+    --color-violet-2: #2E294E;
+    --color-violet-3: #4F4686;
+    --color-violet-4: #BDB8E0;
+    --color-violet-5: #F3F2FF;
 
-    --color-light-violet: #F3F2FF;
-    --grey: #D9D9D9;
+    /* session colors */
+    --color-light-red: #CE4760;
+    --color-dark-red: #A83349;
+
+    --color-light-green: #439775;
+    --color-dark-green: #34755A;
+
+    --color-light-blue: #657ED4;
+    --color-dark-blue: #3858C7;
+
+    --color-pale-green: #EAFDCF;
 
 }
 
 :root,
-[data-theme="light"]{
+[data-theme="light"] {
     background-color: var(--color-pale-green);
+    --pomodoro-color: white;
 
-    --text-color: var(--color-violet);
-    --container-color: var(--color-light-violet);
-    --color-border: rgba(46, 41, 78, 0.16);
-    --color-hover: #BDB8E0;
+    --text-color: var(--color-violet-2);
+    --container-color: var(--color-violet-5);
+    --color-border: var(--color-violet-1);
+    --time-color: var(--color-violet-5);
 
-    --button-color: var(--color-violet);
-    --button-hover-color: #4F4686;
+    --button-color: var(--color-violet-2);
+    --button-hover-color: var(--color-violet-3);
+    --button-text-color: white;
 
-    --focus-color: var(--color-coral);
-    --focus-hover-color: #A83349;
+    --focus-color: var(--color-light-red);
+    --focus-hover-color: var(--color-dark-red);
 
-    --break-color: var(--color-green);
-    --break-hover-color: #34755A;
+    --break-color: var(--color-light-green);
+    --break-hover-color: var(--color-dark-green);
 
-    --stopwatch-color: var(--color-blue);
-    --stopwatch-hover-color: #3858C7;
+    --stopwatch-color: var(--color-light-blue);
+    --stopwatch-hover-color:  var(--color-dark-blue);
+
+    --settings-color: var(--color-violet-5);
+    --settings-option-color: white;
+    --settings-sub-color: var(--color-violet-5);
+    --settings-select-option: var(--color-violet-5);
+    --settings-checked-color: var(--color-violet-3);
+    --settings-hover-color: var(--color-violet-4);
 }
 
 [data-theme="dark"] {
+    background-color: var(--color-violet-1);
+    --pomodoro-color: var(--color-violet-2);
 
+    --text-color: var(--color-violet-5);
+    --container-color: var(--color-violet-2);
+    --color-border: var(--color-violet-3);
+    --time-color: var(--color-violet-2);
 
+    --button-color: var(--color-violet-3);
+    --button-hover-color: var(--color-violet-2);
+    --button-text-color: white;
 
+    --focus-color: var(--color-dark-red);
+    --focus-hover-color: var(--color-light-red);
+
+    --break-color: var(--color-dark-green);
+    --break-hover-color: var(--color-light-green);
+
+    --stopwatch-color: var(--color-dark-blue);
+    --stopwatch-hover-color: var(--color-light-blue);
+
+    --settings-color: var(--color-violet-2);
+    --settings-option-color: var(--color-violet-2);
+    --settings-sub-color: var(--color-violet-3);
+    --settings-select-option: var(--color-violet-3);
+    --settings-checked-color: var(--color-violet-3);
+    --settings-hover-color: var(--color-violet-3);
 }

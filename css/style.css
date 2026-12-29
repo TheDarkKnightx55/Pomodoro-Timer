@@ -22,7 +22,7 @@ h1 {
     padding:                    10px;
     margin:                     0 auto;
 
-    background-color:           #FFFFFF;
+    background-color:           var(--pomodoro-color);
     color:                      var(--text-color);
 }
 
@@ -34,7 +34,7 @@ h1 {
     font-family:                bold, sans-serif;
     font-size:                  140px;
     text-align:                 center;
-    background-color:           var(--color-light-violet);
+    background-color:           var(--time-color);
     color:                      var(--text-color);
 }
 
@@ -79,7 +79,7 @@ h1,
 
 button {
     background-color:           var(--button-color);
-    color:                      #FFFFFF;
+    color:                      var(--button-text-color);
     font-size:                  20px;
 
     padding:                    15px;
