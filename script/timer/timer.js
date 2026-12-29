@@ -1,4 +1,5 @@
-import {playBreakSoundIfEnabled, playFocusSoundIfEnabled} from "./settings/sounds.js";
+import {playBreakSoundIfEnabled, playFocusSoundIfEnabled} from "../settings/sounds.js";
+import {formatTime, parseTime} from "./timeUtils.js"
 
 /*DOM Elements*/
 const timeInput = document.getElementById("time");
@@ -13,63 +14,17 @@ const resetButton = document.getElementById("reset");
 
 const totalTime = document.getElementById("focus-time");
 
+/*
+* TODO
+*  - create currentMode
+*  - add input validation
+*  - updated SwitchMode
+* */
+
 /* States */
 let timeLeft = 25 * 60;
 let timerInterval = null;
 let focusTime = 0;
-
-/* Utility Functions */
-
-function formatTime(totalSeconds) {
-    const hours = Math.floor(totalSeconds / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
-
-    const mm = String(minutes).padStart(2, "0");
-    const ss = String(seconds).padStart(2, "0");
-
-    if (hours > 0) {
-        return `${hours}:${mm}:${ss}`;
-    }
-    return `${mm}:${ss}`;
-}
-
-function parseTime(value) {
-    const normalized = value.trim().replaceAll(".", ":");
-    const parts = normalized.split(":").map(Number);
-
-    //**
-    // TODO validate input
-    // - empty inputs
-    // - 5::30
-    // - more than 3 parts
-    // - seconds higher than 59
-    // - minutes higher than 59
-    // */
-
-    if (parts.length === 1) { // minutes
-        return parts[0] * 60;
-    }
-
-    if (parts.length === 2) { // minutes and seconds
-        let result = 0;
-
-        result = parts[0] * 60;
-        result += parts[1];
-        return result;
-    }
-
-    if (parts.length === 3) { // hours, minutes and seconds
-        let result = 0;
-
-        result = parts[0] * 60 * 60;
-        result += parts[1] * 60;
-        result += parts[2];
-        return result;
-
-    }
-    return null;
-}
 
 /* UI functions */
 
@@ -78,7 +33,7 @@ function displayTime() {
 }
 
 function displayFocusTime() {
-    totalTime.textContent = formatTime(focusTime);
+    totalTime.textContent = formatTime(focusTime, true);
 }
 
 /* Timer Logic */
@@ -107,7 +62,7 @@ function updateStopwatch() {
 
 function updateFocusTime() {
     focusTime++;
-    displayFocusTime(focusTime)
+    displayFocusTime()
 }
 
 function startTimer() {
