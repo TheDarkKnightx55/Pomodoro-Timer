@@ -26,7 +26,7 @@ const breakOutput = document.getElementById("break-output");
 // Theme settings
 const themeSelect = document.getElementById("theme-select");
 
-const DEV_MODE = true;
+const DEV_MODE = false;
 
 function closeSettings() {
     settingsMenu.classList.remove("visible");
@@ -34,6 +34,7 @@ function closeSettings() {
 }
 
 export function initSettings() {
+    loadSettings();
 
     if(DEV_MODE) {
         settingsMenu.classList.add("visible");
@@ -82,10 +83,13 @@ export function initSettings() {
 
     focusActive.addEventListener("change", () => {
         setFocusEnabled(focusActive.checked);
+        localStorage.setItem("focusEnabled", focusActive.checked);
     });
 
     breakActive.addEventListener("change", () => {
         setBreakEnabled(breakActive.checked);
+        localStorage.setItem("breakEnabled", breakActive.checked);
+
     });
 
     focusOutput.textContent = `${focusSlider.value}%`;
@@ -94,19 +98,23 @@ export function initSettings() {
     focusSlider.addEventListener("input", function() {
         focusOutput.textContent = `${this.value}%`;
         setFocusVolume(this.value);
+        localStorage.setItem("focusVolume", focusSlider.value);
     })
 
     breakSlider.addEventListener("input", function() {
         breakOutput.textContent = `${this.value}%`;
         setBreakVolume(this.value);
+        localStorage.setItem("breakVolume", breakSlider.value);
     })
 
     focusSelect.addEventListener("change", () => {
         setFocusSound(focusSelect.value);
+        localStorage.setItem("focusSound", focusSelect.value);
     });
 
     breakSelect.addEventListener("change", () => {
         setBreakSound(breakSelect.value);
+        localStorage.setItem("breakSound", breakSelect.value);
     });
 
     focusPreview.addEventListener("click", () => {
@@ -120,5 +128,24 @@ export function initSettings() {
     // Theme settings
     themeSelect.addEventListener("change", () => {
         setTheme(themeSelect.value);
+        localStorage.setItem("theme", themeSelect.value);
     })
+}
+
+function loadSettings() {
+    const savedTheme = localStorage.getItem("theme") ?? "light";
+    const savedFocusSound = localStorage.getItem("focus-sound") ?? "focus1";
+    const savedBreakSound = localStorage.getItem("break-sound") ?? "break1";
+    const savedFocusVolume = localStorage.getItem("focus-volume") ?? 100;
+    const savedBreakVolume = localStorage.getItem("break-volume") ?? 100;
+    const savedFocusEnabled = (localStorage.getItem("focusEnabled") ?? "true") === "true";
+    const savedBreakEnabled = (localStorage.getItem("breakEnabled") ?? "true") === "true";
+
+    setTheme(savedTheme);
+    setFocusSound(savedFocusSound);
+    setBreakSound(savedBreakSound);
+    setFocusVolume(savedFocusVolume);
+    setBreakVolume(savedBreakVolume);
+    setFocusEnabled(savedFocusEnabled);
+    setBreakEnabled(savedBreakEnabled);
 }
