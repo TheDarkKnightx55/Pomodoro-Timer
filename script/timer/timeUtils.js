@@ -8,44 +8,39 @@ export function formatTime(totalSeconds, alwaysShowHours = false) {
     const ss = String(seconds).padStart(2, "0");
 
     if (hours > 0 || alwaysShowHours) {
-        return `${hours}:${mm}:${ss}`;
+        return `${hh}:${mm}:${ss}`;
     }
     return `${mm}:${ss}`;
 }
 
 export function parseTime(value) {
-    const normalized = value.trim().replaceAll(".", ":");
-    const parts = normalized.split(":").map(Number);
+    if (typeof value !== "string") return null;
 
-    //**
-    // TODO validate input
-    // - empty inputs
-    // - 5::30
-    // - more than 3 parts
-    // - seconds higher than 59
-    // - minutes higher than 59
-    // */
+    const normalized = value.trim().replaceAll(".", ":");
+    const rawParts = normalized.split(":");
+
+    if (normalized === "") return null;
+    if (rawParts.length > 3) return null;
+
+    if (rawParts.some(part => !/^\d+$/.test(part))) return null;
+
+    const parts = rawParts.map(Number);
+
+    let result;
 
     if (parts.length === 1) { // minutes
-        return parts[0] * 60;
-    }
-
-    if (parts.length === 2) { // minutes and seconds
-        let result = 0;
-
         result = parts[0] * 60;
-        result += parts[1];
-        return result;
+    } else if (parts.length === 2) { // minutes and seconds
+        const [minutes, seconds] = parts;
+        if (seconds > 59) return null;
+
+        result = minutes * 60 + seconds;
+    } else if (parts.length === 3) { // hours, minutes and seconds
+        const [hours, minutes, seconds] = parts;
+        if (minutes > 59 || seconds > 59) return null;
+
+        result = hours * 3600 + minutes * 60 + seconds;
+
     }
-
-    if (parts.length === 3) { // hours, minutes and seconds
-        let result = 0;
-
-        result = parts[0] * 60 * 60;
-        result += parts[1] * 60;
-        result += parts[2];
-        return result;
-
-    }
-    return null;
+    return Number(result) ? result : null;
 }
