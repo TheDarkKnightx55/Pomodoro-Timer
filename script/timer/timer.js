@@ -16,12 +16,12 @@ const totalTime = document.getElementById("focus-time");
 
 /*
 * TODO
-*  - create currentMode
 *  - add input validation
 *  - updated SwitchMode
 * */
 
 /* States */
+let currentMode = "focus";
 let timeLeft = 25 * 60;
 let timerInterval = null;
 let focusTime = 0;
@@ -44,9 +44,9 @@ function updateTimer() {
     if (timeLeft <= 0) {
         stopTimer();
 
-        if (focusButton.classList.contains("active")) {
+        if(currentMode === "focus") {
             playFocusSoundIfEnabled();
-        } else if (breakButton.classList.contains("active")) {
+        } else if (currentMode === "break") {
             playBreakSoundIfEnabled();
         }
         return
@@ -75,13 +75,13 @@ function startTimer() {
 
     timeLeft = parsedTime;
 
-    if (stopwatchButton.classList.contains("active")) {
+    if (currentMode === "stopwatch") {
         updateStopwatch();
         timerInterval = setInterval(() => {
             updateStopwatch();
             updateFocusTime();
         }, 1000);
-    } else if (focusButton.classList.contains("active")) {
+    } else if (currentMode === "focus") {
         updateTimer();
         timerInterval = setInterval(() => {
             updateTimer();
@@ -103,11 +103,11 @@ function stopTimer() {
 function resetTimer() {
     stopTimer();
 
-    if (breakButton.classList.contains("active")) {
+    if (currentMode === "break") {
         timeLeft = 5 * 60;
-    } else if (focusButton.classList.contains("active")) {
+    } else if (currentMode === "focus") {
         timeLeft = 25 * 60;
-    } else if (stopwatchButton.classList.contains("active")) {
+    } else if (currentMode === "stopwatch") {
         timeLeft = 0;
     }
     displayTime();
