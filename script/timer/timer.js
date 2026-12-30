@@ -16,7 +16,6 @@ const resetButton = document.getElementById("reset");
 const totalTime = document.getElementById("focus-time");
 
 /* Configurations*/
-
 const MODES = {
     focus: {
         duration: 25 * 60,
@@ -39,7 +38,6 @@ let timerInterval = null;
 let focusTime = 0;
 
 /* UI functions */
-
 function displayTime() {
     timeInput.value = formatTime(timeLeft);
 }
@@ -49,7 +47,6 @@ function displayFocusTime() {
 }
 
 /* Timer Logic */
-
 function updateTimer() {
     timeLeft--;
 
@@ -128,7 +125,6 @@ function switchMode(mode) {
 }
 
 /* Input Controls */
-
 function sanitizeInput() {
     timeInput.value = timeInput.value.replace(/[^0-9:.]/g, "");
 }
@@ -144,8 +140,6 @@ function handleTimeInput() {
     timeLeft = seconds;
     displayTime();
 }
-
-
 
 function setFocusTime(seconds) {
     focusTime = seconds;
