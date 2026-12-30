@@ -17,12 +17,28 @@ const totalTime = document.getElementById("focus-time");
 /*
 * TODO
 *  - add input validation
-*  - updated SwitchMode
 * */
+
+/* Configurations*/
+
+const MODES = {
+    focus: {
+        duration : 25 * 60,
+        button: focusButton
+    },
+    break: {
+        duration : 5 * 60,
+        button: breakButton
+    },
+    stopwatch: {
+        duration: 0,
+        button: stopwatchButton
+    }
+};
 
 /* States */
 let currentMode = "focus";
-let timeLeft = 25 * 60;
+let timeLeft = MODES[currentMode].duration;
 let timerInterval = null;
 let focusTime = 0;
 
@@ -102,40 +118,20 @@ function stopTimer() {
 
 function resetTimer() {
     stopTimer();
-
-    if (currentMode === "break") {
-        timeLeft = 5 * 60;
-    } else if (currentMode === "focus") {
-        timeLeft = 25 * 60;
-    } else if (currentMode === "stopwatch") {
-        timeLeft = 0;
-    }
+    timeLeft = MODES[currentMode].duration;
     displayTime();
 }
 
 function switchMode(mode) {
     stopTimer();
 
-    if (mode === "focus") {
-        timeLeft = 25 * 60;
-        focusButton.classList.add("active");
-        breakButton.classList.remove("active");
-        stopwatchButton.classList.remove("active");
-    }
+    currentMode = mode;
+    timeLeft = MODES[mode].duration;
 
-    if (mode === "break") {
-        timeLeft = 5 * 60;
-        breakButton.classList.add("active");
-        focusButton.classList.remove("active");
-        stopwatchButton.classList.remove("active");
-    }
+    Object.entries(MODES).forEach(([key, value]) => {
+        value.button.classList.toggle("active", key === mode);
+    });
 
-    if (mode === "stopwatch") {
-        timeLeft = 0;
-        stopwatchButton.classList.add("active");
-        focusButton.classList.remove("active");
-        breakButton.classList.remove("active");
-    }
     displayTime();
 }
 
