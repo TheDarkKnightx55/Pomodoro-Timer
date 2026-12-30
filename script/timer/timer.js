@@ -1,5 +1,6 @@
 import {playBreakSoundIfEnabled, playFocusSoundIfEnabled} from "../settings/sounds.js";
 import {formatTime, parseTime} from "./timeUtils.js"
+import {saveFocusTime, loadFocusTime} from "./focusStorage.js"
 
 /*DOM Elements*/
 const timeInput = document.getElementById("time");
@@ -13,11 +14,6 @@ const stopButton = document.getElementById("stop");
 const resetButton = document.getElementById("reset");
 
 const totalTime = document.getElementById("focus-time");
-
-/*
-* TODO
-*  - add input validation
-* */
 
 /* Configurations*/
 
@@ -79,7 +75,7 @@ function updateStopwatch() {
 function updateFocusTime() {
     focusTime++;
     displayFocusTime();
-    saveFocusTime();
+    saveFocusTime(focusTime);
 }
 
 function startTimer() {
@@ -87,6 +83,7 @@ function startTimer() {
 
     const parsedTime = parseTime(timeInput.value);
     if (parsedTime === null) return;
+    timeInput.readOnly = true;
     timeLeft = parsedTime;
 
     timerInterval = setInterval(tick, 1000);
@@ -108,6 +105,7 @@ function tick() {
 function stopTimer() {
     clearInterval(timerInterval);
     timerInterval = null;
+    timeInput.readOnly = false;
 }
 
 function resetTimer() {
@@ -147,41 +145,16 @@ function handleTimeInput() {
     displayTime();
 }
 
-function getTodayDate() {
-    const now = new Date();
 
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const day = String(now.getDate()).padStart(2, "0");
-
-    return `${year}-${month}-${day}`;
-}
 
 function setFocusTime(seconds) {
     focusTime = seconds;
     displayFocusTime();
 }
 
-function saveFocusTime() {
-    localStorage.setItem("total-time", focusTime);
-    localStorage.setItem("focus-date", getTodayDate());
-}
-
-function loadFocusTime() {
-    const savedDate = localStorage.getItem("focus-date");
-    const today = getTodayDate();
-
-    if (savedDate === today) {
-        const seconds = Number(localStorage.getItem("total-time") ?? 0);
-        setFocusTime(seconds);
-    } else {
-        setFocusTime(0);
-        saveFocusTime();
-    }
-}
-
 export function initTimer() {
-    loadFocusTime();
+    setFocusTime(loadFocusTime());
+
     focusButton.classList.add("active");
 
     displayTime();
