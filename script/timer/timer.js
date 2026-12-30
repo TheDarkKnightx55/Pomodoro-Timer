@@ -23,11 +23,11 @@ const totalTime = document.getElementById("focus-time");
 
 const MODES = {
     focus: {
-        duration : 25 * 60,
+        duration: 25 * 60,
         button: focusButton
     },
     break: {
-        duration : 5 * 60,
+        duration: 5 * 60,
         button: breakButton
     },
     stopwatch: {
@@ -55,20 +55,20 @@ function displayFocusTime() {
 /* Timer Logic */
 
 function updateTimer() {
+    timeLeft--;
+
     displayTime();
 
     if (timeLeft <= 0) {
         stopTimer();
 
-        if(currentMode === "focus") {
+        if (currentMode === "focus") {
             playFocusSoundIfEnabled();
         } else if (currentMode === "break") {
             playBreakSoundIfEnabled();
         }
-        return
     }
 
-    timeLeft--;
 }
 
 function updateStopwatch() {
@@ -86,28 +86,22 @@ function startTimer() {
     if (timerInterval) return;
 
     const parsedTime = parseTime(timeInput.value);
-
     if (parsedTime === null) return;
-
     timeLeft = parsedTime;
+
+    timerInterval = setInterval(tick, 1000);
+}
+
+function tick() {
 
     if (currentMode === "stopwatch") {
         updateStopwatch();
-        timerInterval = setInterval(() => {
-            updateStopwatch();
-            updateFocusTime();
-        }, 1000);
+        updateFocusTime();
     } else if (currentMode === "focus") {
         updateTimer();
-        timerInterval = setInterval(() => {
-            updateTimer();
-            updateFocusTime();
-        }, 1000);
+        updateFocusTime();
     } else {
         updateTimer();
-        timerInterval = setInterval(() => {
-            updateTimer();
-        }, 1000);
     }
 }
 
@@ -137,11 +131,11 @@ function switchMode(mode) {
 
 /* Input Controls */
 
-function sanitizeInput(){
+function sanitizeInput() {
     timeInput.value = timeInput.value.replace(/[^0-9:.]/g, "");
 }
 
-function handleTimeInput(){
+function handleTimeInput() {
     const seconds = parseTime(timeInput.value);
 
     if (seconds === null) {
@@ -200,7 +194,7 @@ export function initTimer() {
     breakButton.addEventListener("click", () => switchMode("break"));
     stopwatchButton.addEventListener("click", () => switchMode("stopwatch"));
 
-    timeInput.addEventListener("input",sanitizeInput);
+    timeInput.addEventListener("input", sanitizeInput);
     timeInput.addEventListener("blur", handleTimeInput);
 
 }
