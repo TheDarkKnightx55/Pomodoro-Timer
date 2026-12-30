@@ -62,7 +62,8 @@ function updateStopwatch() {
 
 function updateFocusTime() {
     focusTime++;
-    displayFocusTime()
+    displayFocusTime();
+    saveFocusTime();
 }
 
 function startTimer() {
@@ -156,8 +157,41 @@ function handleTimeInput(){
     displayTime();
 }
 
+function getTodayDate() {
+    const now = new Date();
+
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function setFocusTime(seconds) {
+    focusTime = seconds;
+    displayFocusTime();
+}
+
+function saveFocusTime() {
+    localStorage.setItem("total-time", focusTime);
+    localStorage.setItem("focus-date", getTodayDate());
+}
+
+function loadFocusTime() {
+    const savedDate = localStorage.getItem("focus-date");
+    const today = getTodayDate();
+
+    if (savedDate === today) {
+        const seconds = Number(localStorage.getItem("total-time") ?? 0);
+        setFocusTime(seconds);
+    } else {
+        setFocusTime(0);
+        saveFocusTime();
+    }
+}
 
 export function initTimer() {
+    loadFocusTime();
     focusButton.classList.add("active");
 
     displayTime();
