@@ -26,22 +26,25 @@ const breakOutput = document.getElementById("break-output");
 // Theme settings
 const themeSelect = document.getElementById("theme-select");
 
-const DEV_MODE = false;
+function loadSettings() {
+    const savedTheme = localStorage.getItem("theme") ?? "light";
+    const savedFocusSound = localStorage.getItem("focus-sound") ?? "focus1";
+    const savedBreakSound = localStorage.getItem("break-sound") ?? "break1";
+    const savedFocusVolume = localStorage.getItem("focus-volume") ?? 100;
+    const savedBreakVolume = localStorage.getItem("break-volume") ?? 100;
+    const savedFocusEnabled = (localStorage.getItem("focusEnabled") ?? "true") === "true";
+    const savedBreakEnabled = (localStorage.getItem("breakEnabled") ?? "true") === "true";
 
-function closeSettings() {
-    settingsMenu.classList.remove("visible");
-    settingsToggle.classList.remove("open");
+    setTheme(savedTheme);
+    setFocusSound(savedFocusSound);
+    setBreakSound(savedBreakSound);
+    setFocusVolume(savedFocusVolume);
+    setBreakVolume(savedBreakVolume);
+    setFocusEnabled(savedFocusEnabled);
+    setBreakEnabled(savedBreakEnabled);
 }
 
-export function initSettings() {
-    loadSettings();
-
-    if(DEV_MODE) {
-        settingsMenu.classList.add("visible");
-        settingsToggle.classList.add("open");
-    }
-
-    // Setting menu
+function initSettingsMenu() {
     setting.addEventListener("click", () => {
         settingsMenu.classList.add("visible");
         settingsToggle.classList.add("open");
@@ -65,9 +68,9 @@ export function initSettings() {
             closeSettings();
         }
     })
+}
 
-
-    // Setting options
+function initSettingsOptions() {
     settingTitles.forEach(title => {
         title.addEventListener("click", () => {
             const content = title.nextElementSibling;
@@ -76,8 +79,9 @@ export function initSettings() {
             title.classList.toggle("active");
         })
     })
+}
 
-    // Sounds settings
+function initSoundSettings() {
     setFocusEnabled(focusActive.checked);
     setBreakEnabled(breakActive.checked);
 
@@ -124,28 +128,26 @@ export function initSettings() {
     breakPreview.addEventListener("click", () => {
         playBreakSound();
     })
+}
 
-    // Theme settings
+function initThemeSettings() {
     themeSelect.addEventListener("change", () => {
         setTheme(themeSelect.value);
         localStorage.setItem("theme", themeSelect.value);
     })
 }
 
-function loadSettings() {
-    const savedTheme = localStorage.getItem("theme") ?? "light";
-    const savedFocusSound = localStorage.getItem("focus-sound") ?? "focus1";
-    const savedBreakSound = localStorage.getItem("break-sound") ?? "break1";
-    const savedFocusVolume = localStorage.getItem("focus-volume") ?? 100;
-    const savedBreakVolume = localStorage.getItem("break-volume") ?? 100;
-    const savedFocusEnabled = (localStorage.getItem("focusEnabled") ?? "true") === "true";
-    const savedBreakEnabled = (localStorage.getItem("breakEnabled") ?? "true") === "true";
 
-    setTheme(savedTheme);
-    setFocusSound(savedFocusSound);
-    setBreakSound(savedBreakSound);
-    setFocusVolume(savedFocusVolume);
-    setBreakVolume(savedBreakVolume);
-    setFocusEnabled(savedFocusEnabled);
-    setBreakEnabled(savedBreakEnabled);
+function closeSettings() {
+    settingsMenu.classList.remove("visible");
+    settingsToggle.classList.remove("open");
+}
+
+export function initSettings() {
+    loadSettings();
+
+    initSettingsMenu();
+    initSettingsOptions();
+    initSoundSettings();
+    initThemeSettings();
 }
