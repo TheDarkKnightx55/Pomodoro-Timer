@@ -38,7 +38,8 @@
 #theme-select,
 .sound,
 #focus-sound,
-#break-sound {
+#break-sound,
+.dev {
     border-width:               1px;
     border-radius:              var(--my-radius);
     border-style:               solid;
@@ -128,7 +129,8 @@
 }
 
 .theme,
-.sound {
+.sound,
+.dev {
     display:                    flex;
     flex-direction:             row;
     flex-grow:                  1;
@@ -259,4 +261,13 @@ input[type="checkbox"]:checked::after {
 select option:checked {
     background-color:           var(--settings-select-option);
     color:                      var(--text-color);
+}
+
+.dev > button {
+    width:                      100px;
+    height:                     40px;
+
+    margin:                     5px;
+    padding:                    0;
+    font-size:                  16px;
 }

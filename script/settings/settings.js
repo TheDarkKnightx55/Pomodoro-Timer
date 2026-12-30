@@ -1,11 +1,13 @@
 import {playBreakSound, playFocusSound, setBreakSound, setFocusSound, setBreakVolume, setFocusVolume, setFocusEnabled, setBreakEnabled} from "./sounds.js";
 import {setTheme} from "./themes.js";
+import {resetFocusTime} from "../timer/timer.js";
 
 const setting = document.getElementById("setting");
 const cross = document.getElementById("cross");
 const settingsMenu = document.getElementById("settings-menu");
 const settingsToggle = document.getElementById("settings-toggle");
 const settingTitles = document.querySelectorAll(".settings-option-title");
+const resetFocusTimeButton = document.getElementById("reset-focus-time");
 
 // Sound settings
 const focusActive = document.getElementById("focus-check");
@@ -137,10 +139,13 @@ function initThemeSettings() {
     })
 }
 
-
 function closeSettings() {
     settingsMenu.classList.remove("visible");
     settingsToggle.classList.remove("open");
+}
+
+function initDevSettings() {
+    resetFocusTimeButton.addEventListener("click", resetFocusTime);
 }
 
 export function initSettings() {
@@ -150,4 +155,5 @@ export function initSettings() {
     initSettingsOptions();
     initSoundSettings();
     initThemeSettings();
+    initDevSettings();
 }

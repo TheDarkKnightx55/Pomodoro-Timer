@@ -61,7 +61,6 @@ function updateTimer() {
             playBreakSoundIfEnabled();
         }
     }
-
 }
 
 function updateStopwatch() {
@@ -163,5 +162,9 @@ export function initTimer() {
 
     timeInput.addEventListener("input", sanitizeInput);
     timeInput.addEventListener("blur", handleTimeInput);
+}
 
+export function resetFocusTime() {
+    setFocusTime(0);
+    saveFocusTime(0);
 }
