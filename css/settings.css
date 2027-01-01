@@ -24,6 +24,12 @@
     display:                    none;
 }
 
+#settings-title {
+    font-size:                  clamp(20px, 1vw, 32px);
+    font-weight:                bold;
+    padding:                    5px 0 10px 0;
+}
+
 .setting-content,
 .settings-option,
 .setting-option-content {
@@ -53,7 +59,7 @@
     top:                        0;
     padding:                    15px;
 
-    height:                     100%;
+    height:                     98%;
     width:                      400px;
 
     background-color:           var(--settings-color);
@@ -270,4 +276,9 @@ select option:checked {
     margin:                     5px;
     padding:                    0;
     font-size:                  16px;
+    background-color:          var(--focus-color);
+
+    &:hover {
+        background-color:      var(--focus-hover-color);
+    }
 }

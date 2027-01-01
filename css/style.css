@@ -9,17 +9,33 @@
     font-family:                "Roboto Medium", sans-serif;
 }
 
+h1,
+#session,
+#timer,
+.buttons,
+.pomodoro-container,
+#total-time {
+    display:                    flex;
+    justify-content:            center;
+}
+
+
 h1 {
     color:                      var(--text-color);
+
+}
+
+.headline {
+    font-size:                  clamp(8px, 1vw, 20px);
 }
 
 .pomodoro-container {
     flex-direction:             column;
-    align-items:                center;
 
     width:                      70%;
-    height:                     532px;
-    padding:                    10px;
+    max-width:                  1000px;
+    height:                     auto;
+    padding:                    15px;
     margin:                     0 auto;
 
     background-color:           var(--pomodoro-color);
@@ -32,7 +48,7 @@ h1 {
     margin:                     10px;
 
     font-family:                bold, sans-serif;
-    font-size:                  140px;
+    font-size:                  clamp(50px, 6vw, 140px);
     text-align:                 center;
     background-color:           var(--time-color);
     color:                      var(--text-color);
@@ -45,16 +61,6 @@ button {
     border-radius:              var(--my-radius);
     border-style:               solid;
     border-color:               var(--color-border);
-}
-
-h1,
-#session,
-#timer,
-.buttons,
-.pomodoro-container,
-#total-time {
-    display:                    flex;
-    justify-content:            center;
 }
 
 #total-time {
@@ -77,14 +83,19 @@ h1,
     z-index:                    10;
 }
 
+.buttons,
+#session {
+    gap: clamp(8px, 2vw, 20px);
+}
+
 button {
     background-color:           var(--button-color);
     color:                      var(--button-text-color);
     font-size:                  20px;
 
     padding:                    15px;
-    margin:                     20px;
-    width:                      250px;
+    margin:                     20px 0 20px 0;
+    width:                      100%;
     height:                     65px;
 
     transform:                  translateY(0px);
