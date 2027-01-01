@@ -1,6 +1,14 @@
 @import "settings.css";
 @import "themes.css";
 
+/**
+- [ ]  CSS Refactoring
+    - [ ]  class or id
+    - [ ]  skip double rules
+    - [ ]  create settings-cards for sound, theme and dev
+    - [ ]  rename rules
+*/
+
 :root {
     --my-transition:            transform 0.3s ease, background-color 0.3s ease;
     --my-box-shadow:            0 4px 8px 0 rgba(0, 0, 0, 0.2);
