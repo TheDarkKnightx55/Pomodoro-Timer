@@ -30,10 +30,10 @@ const themeSelect = document.getElementById("theme-select");
 
 function loadSettings() {
     const savedTheme = localStorage.getItem("theme") ?? "light";
-    const savedFocusSound = localStorage.getItem("focus-sound") ?? "focus1";
-    const savedBreakSound = localStorage.getItem("break-sound") ?? "break1";
-    const savedFocusVolume = localStorage.getItem("focus-volume") ?? 100;
-    const savedBreakVolume = localStorage.getItem("break-volume") ?? 100;
+    const savedFocusSound = localStorage.getItem("focusSound") ?? "focus1";
+    const savedBreakSound = localStorage.getItem("breakSound") ?? "break1";
+    const savedFocusVolume = localStorage.getItem("focusVolume") ?? 100;
+    const savedBreakVolume = localStorage.getItem("breakVolume") ?? 100;
     const savedFocusEnabled = (localStorage.getItem("focusEnabled") ?? "true") === "true";
     const savedBreakEnabled = (localStorage.getItem("breakEnabled") ?? "true") === "true";
 
@@ -44,6 +44,15 @@ function loadSettings() {
     setBreakVolume(savedBreakVolume);
     setFocusEnabled(savedFocusEnabled);
     setBreakEnabled(savedBreakEnabled);
+
+    themeSelect.value = savedTheme;
+    focusSelect.value = savedFocusSound;
+    breakSelect.value = savedBreakSound;
+    focusSlider.value = savedFocusVolume;
+    breakSlider.value = savedBreakVolume;
+    focusActive.checked = savedFocusEnabled;
+    breakActive.checked = savedBreakEnabled;
+
 }
 
 function initSettingsMenu() {
@@ -84,8 +93,6 @@ function initSettingsOptions() {
 }
 
 function initSoundSettings() {
-    setFocusEnabled(focusActive.checked);
-    setBreakEnabled(breakActive.checked);
 
     focusActive.addEventListener("change", () => {
         setFocusEnabled(focusActive.checked);
