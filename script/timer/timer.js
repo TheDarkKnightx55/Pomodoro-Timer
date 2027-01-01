@@ -64,8 +64,8 @@ function updateTimer() {
 }
 
 function updateStopwatch() {
-    displayTime();
     timeLeft++;
+    displayTime();
 }
 
 function updateFocusTime() {
@@ -78,6 +78,7 @@ function startTimer() {
     if (timerInterval) return;
 
     const parsedTime = parseTime(timeInput.value);
+
     if (parsedTime === null) return;
     timeInput.readOnly = true;
     timeLeft = parsedTime;

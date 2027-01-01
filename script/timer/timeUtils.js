@@ -42,5 +42,5 @@ export function parseTime(value) {
         result = hours * 3600 + minutes * 60 + seconds;
 
     }
-    return Number(result) ? result : null;
+    return Number.isSafeInteger(result) ? result : null;
 }
