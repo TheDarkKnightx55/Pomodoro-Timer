@@ -22,6 +22,9 @@
 
 #settings-menu {
     display:                    none;
+    height:                     100%;
+    overflow-y:                 auto;
+    box-sizing:                 border-box;
 }
 
 #settings-title {
@@ -59,7 +62,7 @@
     top:                        0;
     padding:                    15px;
 
-    height:                     98%;
+    height:                     100%;
     width:                      400px;
 
     background-color:           var(--settings-color);
